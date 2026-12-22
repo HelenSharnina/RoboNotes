@@ -1,0 +1,148 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+/* Компоненты shadcn используют dark:-варианты; тема всегда тёмная (класс dark на <html>). */
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --font-heading: var(--font-onest);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-warning: var(--warning);
+  --color-warning-foreground: var(--warning-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+/*
+ * Тёмная тема по палитре Efferd: чистый чёрный фон, поверхности чуть светлее,
+ * границы — белый с низкой прозрачностью, основное действие выделено одним ярким акцентом.
+ * Тема одна, переключателя нет: так ее проще держать аккуратной.
+ */
+:root {
+  color-scheme: dark;
+
+  --background: oklch(0 0 0);
+  --foreground: oklch(0.95 0 0);
+  --card: oklch(0.16 0 0);
+  --card-foreground: var(--foreground);
+  --popover: oklch(0.16 0 0);
+  --popover-foreground: var(--foreground);
+  /* Единственный цветной акцент. Заметен на чёрном и не спорит с красным (ошибка) и жёлтым (предупреждение). */
+  --primary: oklch(0.89 0.19 124);
+  --primary-foreground: oklch(0.2 0.05 125);
+  --secondary: oklch(0.22 0 0);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.27 0 0);
+  --muted-foreground: oklch(0.71 0 0);
+  --accent: oklch(0.22 0 0);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.704 0.191 22.216);
+  --warning: oklch(0.24 0.045 80);
+  --warning-foreground: oklch(0.88 0.11 88);
+  --border: oklch(1 0 0 / 11%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: var(--primary);
+  --radius: 0.65rem;
+
+  /* Максимальная ширина рабочей области */
+  --frame-width: 72rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Рамка в духе Efferd: контент ограничен по ширине и обведен тонкими вертикальными линиями.
+ * Горизонтальные линии на всю ширину экрана рисует FullWidthDivider из реестра Efferd.
+ */
+@utility frame {
+  position: relative;
+  margin-inline: auto;
+  width: 100%;
+  max-width: var(--frame-width);
+
+  @variant sm {
+    border-inline-width: 1px;
+  }
+}
+
+/* Появление заголовка по буквам (BottomUpLetters). */
+@keyframes bottom-up-letter {
+  from {
+    opacity: 0;
+    transform: translateY(0.9em);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Блик, бегущий по рамке (BorderBeam): отрезок обводки сдвигается вдоль контура. */
+@keyframes border-beam {
+  from {
+    stroke-dashoffset: var(--beam-from);
+  }
+  to {
+    stroke-dashoffset: var(--beam-to);
+  }
+}
+
+/* Появление шагов «как это работает»: снизу, из прозрачности и легкого размытия. */
+@keyframes step-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
